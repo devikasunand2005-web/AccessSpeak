@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AccessSpeak | Visual speaking practice</title><meta name="theme-color" content="#f6f4ed"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a><header><a href="./" class="brand"><span aria-hidden="true" class="brand-mark">A</span>AccessSpeak</a><nav aria-label="Main navigation"><button class="nav-item active" data-view="home" aria-current="page">Home</button><button class="nav-item" data-view="practice">Practice</button><button class="nav-item" data-view="progress">My progress</button><button class="nav-item" data-view="info">How it works</button><button class="nav-item" data-view="settings">Settings</button></nav><button id="help-button">About</button></header>
+<main id="main-content" tabindex="-1"><div class="context"><span id="breadcrumb-current">Home</span><span id="today-label"></span><span>Streak · <strong id="streak-count"></strong></span></div>
+<section id="home-view" class="view active">
+  <div class="home-hero">
+    <div>
+      <p class="audience">For deaf and hard-of-hearing people</p>
+      <h1 tabindex="-1">Build speaking confidence with visual practice</h1>
+      <p class="intro">See when your microphone picks up your voice and where you pause. Practise words and phrases you want to use in daily life, at your own pace, without needing to hear audio feedback.</p>
+      <div class="actions"><button class="primary" data-view="practice">Start practising</button><button data-view="info">How it works</button></div>
+      <p class="privacy-note">Your microphone turns on when you start a session. Audio is processed in your browser.</p>
+    </div>
+    <aside class="home-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">What a practice looks like</h2>
+      <ol>
+        <li><strong>Pick something to say.</strong> Choose a prompt or type your own phrase.</li>
+        <li><strong>Speak when you're ready.</strong> Watch the bars move as the microphone picks up sound.</li>
+        <li><strong>Review and repeat.</strong> Read the feedback and try the same phrase again whenever you like.</li>
+      </ol>
+    </aside>
+  </div>
+  <div class="layout home-links">
+    <section class="card">
+      <h2>See your practice over time</h2>
+      <p>Review what you practised, when you practised, and how much time you spent. Revisit a phrase from your history to prepare for a conversation that matters to you.</p>
+      <button data-view="progress">View my progress</button>
+    </section>
+    <section class="card">
+      <h2>Practise in a way that works for you</h2>
+      <p>Follow written prompts and status updates, navigate with a keyboard, and turn off the moving waveform in Settings. You can explore the site before giving microphone access.</p>
+      <button data-view="settings">Open accessibility settings</button>
+    </section>
+  </div>
+</section>
+<section id="info-view" class="view">
+  <h1 tabindex="-1">How AccessSpeak works</h1>
+  <div class="card">
+    <h2>What the visual feedback shows</h2>
+    <dl class="metric-guide">
+      <dt>Voice activity</dt><dd>How often the microphone picked up sound above a threshold. Background noise can affect this reading.</dd>
+      <dt>Pitch variation</dt><dd>A rough estimate of changes in pitch during the session.</dd>
+      <dt>Rhythm</dt><dd>An estimate based on changes between sound and pauses.</dd>
+    </dl>
+    <p>These readings describe the microphone signal. Use them to explore how a phrase feels to say. Speech clarity and pronunciation need different kinds of feedback.</p>
+  </div>
+  <div class="card">
+    <h2>What stays on this device</h2>
+    <p>The app analyses audio in your browser and saves text summaries on this device. Your progress is specific to this browser. You can remove your history in Settings.</p>
+    <div class="actions"><button class="primary" data-view="practice">Start practising</button><button data-view="progress">View my progress</button></div>
+  </div>
+</section>
+<section id="practice-view" class="view"><h1 tabindex="-1">Speak at your own pace</h1><div class="layout"><section class="card"><h2>Choose a phrase</h2><div class="tabs"><button class="prompt-tab selected" data-category="Everyday">Everyday</button><button class="prompt-tab" data-category="Sounds">Sounds</button><button class="prompt-tab" data-category="Scenarios">Scenarios</button></div><div id="prompt-list"></div><label for="custom-text">Or write your own phrase</label><div class="actions"><input id="custom-text" type="text"><button id="use-custom">Use phrase</button></div><label>Practice language <select id="language-select"><option>English</option></select></label></section>
+<section class="card"><h2>Your practice</h2><p id="selected-text">Hello, how are you today?</p><div id="visualizer"><div id="wave-bars" aria-hidden="true"></div><small id="visualizer-caption">YOUR VOICE, MADE VISIBLE</small></div><p role="status"><span id="status-indicator" aria-hidden="true"></span> <span id="record-status-text">Ready when you are</span> <span id="record-timer" aria-hidden="true"></span></p><div class="input-row"><label for="input-level">Microphone input</label><meter id="input-level" min="0" max="100" value="0"></meter></div><p id="mic-help" role="status">Your microphone is off. Start when you’re ready.</p><div class="actions"><button id="record-button" class="primary" aria-describedby="mic-help"><span id="record-button-label">Start speaking</span></button><button id="reset-button">Reset</button></div></section></div>
+<section class="card"><h2>Practice feedback</h2><small id="feedback-badge">READY TO BEGIN</small><p id="feedback-note">After you speak, you’ll see observations about the microphone signal.</p><div class="metrics"><div class="metric"><strong>Voice activity</strong><span id="metric-activity"></span><div class="track"><div id="bar-activity"></div></div><small id="caption-activity"></small></div><div class="metric"><strong>Pitch variation</strong><span id="metric-pitch"></span><div class="track"><div id="bar-pitch"></div></div><small id="caption-pitch"></small></div><div class="metric"><strong>Rhythm</strong><span id="metric-rhythm"></span><div class="track"><div id="bar-rhythm"></div></div><small id="caption-rhythm"></small></div></div><p id="insight-text"></p><button id="try-again" class="hidden">Try again</button></section></section>
+<section id="progress-view" class="view"><h1 tabindex="-1">My progress</h1><p class="intro">Track your practice time and revisit phrases you want to feel more confident saying.</p>
+<section class="card"><h2>How to use your progress</h2><ol class="progress-guide">
+<li><strong>Finish a practice to save it.</strong> Your phrase, date, session length, and audio observations are saved in this browser.</li>
+<li><strong>Look for habits you want to build.</strong> Use total sessions, time, and your streak to see when you’ve made time to practise. The streak includes consecutive practice days through today or yesterday.</li>
+<li><strong>Repeat a phrase that matters to you.</strong> Use a history entry to bring the phrase back into Practice. Notice how comfortable it feels each time. Audio readings can vary with your microphone and surroundings.</li>
+</ol><button class="primary" data-view="practice">Start a practice</button></section><div class="card"><p>Saved practices · <strong id="total-practices"></strong></p><p>Practice time · <strong id="total-minutes"></strong></p><p>Most practised phrase · <strong id="favorite-prompt"></strong></p></div><section class="card progress-chart" aria-labelledby="chart-title">
+  <h2 id="chart-title">Practice over time</h2>
+  <div class="actions chart-controls">
+    <label for="chart-range">Time range</label>
+    <select id="chart-range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+    <label for="chart-metric">Show</label>
+    <select id="chart-metric"><option value="sessions">Sessions</option><option value="seconds">Practice time</option></select>
+  </div>
+  <p id="chart-summary" role="status"></p>
+  <div id="chart-bars" class="chart-bars" aria-hidden="true"></div>
+  <details id="chart-details"><summary>View daily totals</summary>
+    <table><caption class="visually-hidden">Practice totals by day</caption><thead><tr><th scope="col">Date</th><th scope="col">Sessions</th><th scope="col">Practice time</th></tr></thead><tbody id="chart-table"></tbody></table>
+  </details>
+</section><div class="card"><h2>Practice history</h2><p>Shows up to 100 saved sessions, with the most recent 20 listed below.</p><div id="history-list"></div><button id="clear-history">Clear history</button></div></section>
+<section id="settings-view" class="view"><h1 tabindex="-1">Settings</h1><div class="card"><p><label>Practice language <select id="settings-language"><option>English</option></select></label></p><p><label><input id="reduce-motion" type="checkbox"> Reduce motion</label></p><button id="settings-clear">Clear practice history</button></div></section></main><footer><strong>AccessSpeak</strong><span>Visual speaking practice for deaf and hard-of-hearing people</span></footer>
+<div id="toast" role="status"></div><dialog id="about-dialog"><button id="dialog-close" aria-label="Close">×</button><h2>About AccessSpeak</h2><p>Practise speaking with visual feedback. Audio is analysed in your browser, and practice summaries are saved on this device.</p><button id="dialog-ok">Done</button></dialog></body></html>
